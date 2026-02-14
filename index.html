@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#06050d">
+  <title>Warlock Sudoku</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Difficulty Selection Screen -->
+  <div id="mode-screen">
+    <div class="mode-content">
+      <h1 class="mode-title">Sudoku</h1>
+      <p class="mode-subtitle">Warlock's Grimoire</p>
+
+      <div class="mode-options">
+        <label class="mode-card">
+          <input type="radio" name="difficulty" value="normal" checked>
+          <span class="mode-radio"></span>
+          <div class="mode-info">
+            <span class="mode-name">Normal</span>
+            <span class="mode-desc">A simple hex. Ideal for apprentice warlocks.</span>
+          </div>
+        </label>
+        <label class="mode-card">
+          <input type="radio" name="difficulty" value="heroic">
+          <span class="mode-radio"></span>
+          <div class="mode-info">
+            <span class="mode-name">Heroic</span>
+            <span class="mode-desc">Dark pacts require sharper minds.</span>
+          </div>
+        </label>
+        <label class="mode-card">
+          <input type="radio" name="difficulty" value="mythic">
+          <span class="mode-radio"></span>
+          <div class="mode-info">
+            <span class="mode-name">Mythic</span>
+            <span class="mode-desc">Only the shadow council can endure this trial.</span>
+          </div>
+        </label>
+        <label class="mode-card">
+          <input type="radio" name="difficulty" value="mythic-plus">
+          <span class="mode-radio"></span>
+          <div class="mode-info">
+            <span class="mode-name">Mythic+</span>
+            <span class="mode-desc">Gul'dan himself would tremble.</span>
+          </div>
+        </label>
+      </div>
+
+      <button id="start-btn" class="summon-btn">Summon Puzzle</button>
+
+      <div class="mode-stats">
+        <span id="mode-games-won">Games Won: 0</span>
+        <span id="mode-best-streak">Best Streak: 0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-container" class="hidden">
+    <header id="header">
+      <button id="back-btn" class="header-btn" aria-label="Back">&larr;</button>
+      <span id="difficulty-badge" class="badge">Normal</span>
+      <span id="timer" class="timer">0:00</span>
+      <span id="hints-display" class="hints">Hints: 3</span>
+    </header>
+
+    <main id="game-board">
+      <div id="sudoku-grid" class="sudoku-grid"></div>
+
+      <div id="numpad" class="numpad">
+        <button class="num-btn" data-num="1">1</button>
+        <button class="num-btn" data-num="2">2</button>
+        <button class="num-btn" data-num="3">3</button>
+        <button class="num-btn" data-num="4">4</button>
+        <button class="num-btn" data-num="5">5</button>
+        <button class="num-btn" data-num="6">6</button>
+        <button class="num-btn" data-num="7">7</button>
+        <button class="num-btn" data-num="8">8</button>
+        <button class="num-btn" data-num="9">9</button>
+      </div>
+    </main>
+
+    <footer id="action-bar">
+      <button id="undo-btn" class="action-btn" aria-label="Soul Stone - Undo">
+        <span class="btn-icon">&#x1F48E;</span>
+        <span class="btn-label">Soul Stone</span>
+      </button>
+      <button id="notes-btn" class="action-btn" aria-label="Demonic Circle - Notes">
+        <span class="btn-icon">&#x1F517;</span>
+        <span class="btn-label">Demonic Circle</span>
+      </button>
+      <button id="hint-btn" class="action-btn" aria-label="Drain Life - Hint">
+        <span class="btn-icon">&#x2728;</span>
+        <span class="btn-label">Drain Life</span>
+      </button>
+      <button id="erase-btn" class="action-btn" aria-label="Banish - Erase">
+        <span class="btn-icon">&#x274C;</span>
+        <span class="btn-label">Banish</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Win Modal -->
+  <div id="win-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 class="modal-title">Ritual Complete</h2>
+      <p id="win-flavor" class="modal-flavor"></p>
+      <div id="win-stats" class="modal-stats"></div>
+      <div class="modal-buttons">
+        <button id="play-again-btn" class="summon-btn">Summon Again</button>
+        <button id="change-diff-btn" class="secondary-btn">Change Difficulty</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sudoku.js"></script>
+</body>
+</html>
